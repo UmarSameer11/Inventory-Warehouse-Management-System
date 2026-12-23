@@ -106,6 +106,23 @@ namespace WarehouseManagementSystemApi.Data
                 .WithMany(x => x.InventoryStocks)
                 .HasForeignKey(x => x.BatchId)
                 .OnDelete(DeleteBehavior.NoAction);
+                // Inventory Stocks
+builder.Entity<InventoryStocks>()
+    .Property(x => x.Quantity)
+    .HasPrecision(18, 3);
+
+builder.Entity<InventoryStocks>()
+    .Property(x => x.ReservedQuantity)
+    .HasPrecision(18, 3);
+
+// Product
+builder.Entity<Product>()
+    .Property(x => x.ReorderLevel)
+    .HasPrecision(18, 3);
+
+builder.Entity<Product>()
+    .Property(x => x.UnitPrice)
+    .HasPrecision(18, 2);
 
             // ---- Auth -------------------------------------------------------------------
 
